@@ -1,0 +1,33 @@
+.movie-scrapper-suggestion {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 4px 0;
+}
+
+.movie-scrapper-poster {
+	width: 50px;
+	height: 75px;
+	object-fit: cover;
+	border-radius: 2px;
+	flex-shrink: 0;
+}
+
+.movie-scrapper-suggestion-text {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.movie-scrapper-suggestion-title {
+	font-weight: 600;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.movie-scrapper-suggestion-meta {
+	font-size: 0.85em;
+	color: var(--text-muted);
+}
