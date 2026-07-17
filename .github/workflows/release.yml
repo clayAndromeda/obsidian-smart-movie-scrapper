@@ -4,6 +4,12 @@ on:
   push:
     tags:
       - "*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "リリースするタグ名 (例: 1.1.0)。存在しない場合は実行コミットに作成される"
+        required: true
+        type: string
 
 jobs:
   build:
@@ -29,6 +35,7 @@ jobs:
       - name: Create release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
           files: |
             main.js
             manifest.json
