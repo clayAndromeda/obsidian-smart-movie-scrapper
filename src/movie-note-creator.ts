@@ -20,6 +20,7 @@ function replacePlaceholders(template: string, movie: MovieInfo, posterEmbed: st
 		genres: movie.genres.join(", "),
 		director: movie.director,
 		cast: movie.cast.join(", "),
+		castLinks: movie.cast.map((name) => `[[${name}]]`).join(", "),
 		voteAverage: movie.voteAverage.toFixed(1),
 		overview: movie.overview,
 		tmdbId: String(movie.tmdbId),

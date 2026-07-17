@@ -53,7 +53,7 @@ date: "{{date}}"
 ## 作品情報
 - **原題**: {{originalTitle}}
 - **監督**: {{director}}
-- **出演**: {{cast}}
+- **出演**: {{castLinks}}
 - **公開日**: {{releaseDate}}
 - **上映時間**: {{runtime}}分
 - **ジャンル**: {{genres}}
