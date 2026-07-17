@@ -4,6 +4,8 @@ on:
   push:
     tags:
       - "*"
+    branches:
+      - master
   workflow_dispatch:
     inputs:
       tag:
@@ -32,10 +34,33 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Determine release tag
+        id: version
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "tag=${{ inputs.tag }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.ref_type }}" = "tag" ]; then
+            echo "tag=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=$(node -p "require('./manifest.json').version")" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check if tag already exists
+        id: tag_exists
+        run: |
+          if git ls-remote --exit-code --tags origin "refs/tags/${{ steps.version.outputs.tag }}" > /dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # masterへのpushではmanifest.jsonのバージョンが未リリースの場合のみリリースする
       - name: Create release
+        if: github.ref_type == 'tag' || steps.tag_exists.outputs.exists == 'false'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ inputs.tag || github.ref_name }}
+          tag_name: ${{ steps.version.outputs.tag }}
+          generate_release_notes: true
           files: |
             main.js
             manifest.json
