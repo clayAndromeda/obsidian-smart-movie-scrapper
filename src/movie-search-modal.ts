@@ -28,10 +28,10 @@ export class MovieSearchModal extends Modal {
 				text.onChange((value) => {
 					this.query = value;
 				});
+				// Enterでは検索せず、フォーム送信やModalの既定動作も抑止する
 				text.inputEl.addEventListener("keydown", (e: KeyboardEvent) => {
 					if (e.key === "Enter") {
 						e.preventDefault();
-						this.performSearch();
 					}
 				});
 				setTimeout(() => text.inputEl.focus(), 10);
