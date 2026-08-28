@@ -11,6 +11,8 @@ export interface MovieInfo extends MovieSearchResult {
 	runtime: number;
 	genres: string[];
 	director: string;
+	writers: string[];
+	composers: string[];
 	cast: string[];
 	voteAverage: number;
 	tmdbId: number;
@@ -30,6 +32,7 @@ export interface SmartMovieScrapperSettings {
 }
 
 export const DEFAULT_NOTE_TEMPLATE = `---
+date: "{{date}}"
 title: "{{title}}"
 originalTitle: "{{originalTitle}}"
 releaseDate: "{{releaseDate}}"
@@ -37,22 +40,22 @@ releaseYear: {{releaseYear}}
 runtime: {{runtime}}
 genres: [{{genres}}]
 director: "{{director}}"
-cast: [{{castLinks}}]
-voteAverage: {{voteAverage}}
-tmdbId: {{tmdbId}}
-imdbId: "{{imdbId}}"
-status: unwatched
-rating:
-date: "{{date}}"
+writers: [{{writers}}]
+composers: [{{composers}}]
+cast: [{{cast}}]
 ---
 
 # {{title}}
 
 {{poster}}
 
+#movies #moviesIn2026
+
 ## 作品情報
 - **原題**: {{originalTitle}}
-- **監督**: {{director}}
+- **監督**: {{directorLink}}
+- **脚本**: {{writerLinks}}
+- **音楽**: {{composerLinks}}
 - **出演**: {{castLinks}}
 - **公開日**: {{releaseDate}}
 - **上映時間**: {{runtime}}分
@@ -63,9 +66,6 @@ date: "{{date}}"
 {{overview}}
 
 ## メモ
-
-
-## 感想
 
 `;
 

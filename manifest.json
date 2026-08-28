@@ -1,7 +1,7 @@
 {
 	"id": "obsidian-smart-movie-scrapper",
 	"name": "Smart Movie Scrapper",
-	"version": "1.2.1",
+	"version": "1.3.0",
 	"minAppVersion": "0.15.0",
 	"description": "映画タイトルからTMDBで情報を取得し、ポスター画像付きのノートを自動生成します",
 	"author": "clayAndromeda",

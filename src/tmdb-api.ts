@@ -100,12 +100,29 @@ export async function searchMovies(query: string, apiKey: string, maxResults: nu
 	}));
 }
 
+// TMDBのjobは language=ja-JP でも英語で返るため、英語の職種名で判定する
+const WRITER_JOBS = ["Screenplay", "Writer"];
+const COMPOSER_JOBS = ["Original Music Composer", "Composer", "Music"];
+
+// 指定した職種のスタッフ名を、重複を除いてcrewの順序どおりに返す
+function crewNamesByJobs(crew: Array<{ name: string; job: string }>, jobs: string[]): string[] {
+	const names: string[] = [];
+	for (const member of crew) {
+		if (jobs.includes(member.job) && !names.includes(member.name)) {
+			names.push(member.name);
+		}
+	}
+	return names;
+}
+
 export async function getMovieDetails(id: number, apiKey: string): Promise<MovieInfo> {
 	const url = `${API_BASE}/movie/${id}?api_key=${encodeURIComponent(apiKey)}&language=ja-JP&append_to_response=credits`;
 
 	const movie = await requestWithRetry(url) as TmdbMovieDetail;
 
 	const director = movie.credits.crew.find((c) => c.job === "Director")?.name || "";
+	const writers = crewNamesByJobs(movie.credits.crew, WRITER_JOBS);
+	const composers = crewNamesByJobs(movie.credits.crew, COMPOSER_JOBS);
 	const cast = movie.credits.cast.slice(0, 10).map((c) => c.name);
 	const genres = movie.genres.map((g) => g.name);
 
@@ -119,6 +136,8 @@ export async function getMovieDetails(id: number, apiKey: string): Promise<Movie
 		runtime: movie.runtime || 0,
 		genres,
 		director,
+		writers,
+		composers,
 		cast,
 		voteAverage: movie.vote_average,
 		tmdbId: movie.id,

@@ -1,6 +1,6 @@
 {
 	"name": "obsidian-smart-movie-scrapper",
-	"version": "1.2.1",
+	"version": "1.3.0",
 	"description": "Obsidian plugin for creating movie notes from TMDB",
 	"main": "main.js",
 	"scripts": {
