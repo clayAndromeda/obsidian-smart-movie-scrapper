@@ -37,7 +37,7 @@ releaseYear: {{releaseYear}}
 runtime: {{runtime}}
 genres: [{{genres}}]
 director: "{{director}}"
-cast: [{{cast}}]
+cast: [{{castYamlLinks}}]
 voteAverage: {{voteAverage}}
 tmdbId: {{tmdbId}}
 imdbId: "{{imdbId}}"

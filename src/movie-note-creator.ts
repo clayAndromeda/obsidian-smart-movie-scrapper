@@ -21,6 +21,8 @@ function replacePlaceholders(template: string, movie: MovieInfo, posterEmbed: st
 		director: movie.director,
 		cast: movie.cast.join(", "),
 		castLinks: movie.cast.map((name) => `[[${name}]]`).join(", "),
+		// YAMLでは [[ が入れ子リストと解釈されるため、1人ずつクォートで囲む
+		castYamlLinks: movie.cast.map((name) => `"[[${name}]]"`).join(", "),
 		voteAverage: movie.voteAverage.toFixed(1),
 		overview: movie.overview,
 		tmdbId: String(movie.tmdbId),
